@@ -56,3 +56,14 @@ oss_team08 · 협업 규칙은 [team-rules.md](https://github.com/yeongwoo1223/o
 ## 7. License
 
 [MIT License](LICENSE) © 2026 oss_team08
+
+## AI 활용 내역
+
+본 프로젝트의 개발 과정에서 ChatGPT를 활용하였습니다.
+
+- `song_db.py`: 데이터베이스 로드 및 곡 목록 출력 기능 구현 보조
+- `recorder.py`: 마이크 녹음 및 WAV 파일 저장 기능 구현 보조
+- `melody_plot.py`: 원본 오디오, 전처리 결과, 추출된 멜로디의 시각화 기능 구현 보조
+- 코드 구조 검토, 구현 방향 제안 및 오류 해결 과정에서 AI 활용
+
+AI가 제안한 코드를 바탕으로 개발을 진행하였으며, 프로젝트 적용 및 최종 검토는 팀원이 수행하였습니다.
