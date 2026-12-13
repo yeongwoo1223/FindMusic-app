@@ -1,0 +1,6 @@
+# findmusic은 TestPyPI에서, 나머지는 PyPI에서 설치함
+--index-url https://test.pypi.org/simple/
+--extra-index-url https://pypi.org/simple/
+findmusic==0.1.0
+matplotlib>=3.7
+sounddevice>=0.4
