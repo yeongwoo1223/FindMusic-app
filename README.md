@@ -22,11 +22,24 @@ pip install -r requirements.txt    # findmusic은 TestPyPI, 나머지는 PyPI에
 
 ## 3. 사용법
 
-TODO (app.py PR에서 작성)
+```bash
+python app.py samples/hum_twinkle.wav        # 들어 있는 예시 녹음으로 검색
+python app.py --record 8 --plot              # 마이크로 8초 녹음 → 검색 → 처리 과정 그림 저장
+python app.py --list                         # DB에 있는 곡 목록
+python app.py my_hum.wav --top 5 --db my_db  # 결과 5개, 직접 만든 DB 사용
+```
+
+`--plot`을 주면 녹음 파일 옆에 같은 이름의 PNG가 생깁니다. 위에서부터 원본 파형, 전처리 후 파형, 추출한 멜로디(MIDI 음 번호)입니다. 직접 DB를 만드는 방법은 findmusic README의 Quick start를 참고하세요.
 
 ## 4. 파일 구성
 
-TODO (app.py PR에서 작성)
+| 파일 | 하는 일 | 사용하는 findmusic 기능 | 담당 |
+|---|---|---|---|
+| `app.py` | 명령줄 옵션, 전체 흐름 | `find_song` | 김영우 |
+| `song_db.py` | DB 불러오기, 곡 목록 | `load_database`, 샘플 DB | 이호천 |
+| `recorder.py` | 마이크 녹음 → WAV 저장 | 없음 (sounddevice, soundfile) | 이호천 |
+| `melody_plot.py` | 처리 과정 그림 | `load_audio`, `preprocess`, `extract_melody` | 이호천 |
+| `results_view.py` | 순위표 출력 | `rank_songs` 결과 형식 | 김영우 |
 
 ## 5. 의존성
 
