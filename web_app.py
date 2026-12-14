@@ -1,4 +1,4 @@
-"""Find music from a browser recording or uploaded audio file."""
+"""웹에서 녹음하거나 녹음본을 올리면 노래를 찾아줍니다."""
 
 from pathlib import Path
 from tempfile import TemporaryDirectory
