@@ -1,6 +1,6 @@
 # FindMusic-app
 
-흥얼거린 녹음 하나로 노래를 찾는 명령줄 앱입니다. 노래를 찾는 처리는 모두 [findmusic](https://github.com/yeongwoo1223/oss_teamproject) 라이브러리가 하고, 이 앱은 녹음, 결과 표시, 그림 저장만 맡습니다.
+흥얼거린 녹음 하나로 노래를 찾는 명령줄 및 브라우저 앱입니다. 노래를 찾는 처리는 모두 [findmusic](https://github.com/yeongwoo1223/oss_teamproject) 라이브러리가 하고, 이 앱은 녹음, 결과 표시, 그림 저장만 맡습니다.
 
 한양대학교 ERICA 오픈소스실전인공지능 Team08(oss_team08)의 샘플 애플리케이션입니다.
 
@@ -31,11 +31,20 @@ python app.py my_hum.wav --top 5 --db my_db  # 결과 5개, 직접 만든 DB 사
 
 `--plot`을 주면 녹음 파일 옆에 같은 이름의 PNG가 생깁니다. 위에서부터 원본 파형, 전처리 후 파형, 추출한 멜로디(MIDI 음 번호)입니다. 직접 DB를 만드는 방법은 findmusic README의 Quick start를 참고하세요.
 
+### 브라우저에서 실행
+
+```bash
+streamlit run web_app.py
+```
+
+브라우저에서 <http://localhost:8501>을 열고 마이크로 녹음하거나 `.wav`, `.mp3` 파일을 올리면 상위 3곡과 처리 과정 그림을 볼 수 있습니다.
+
 ## 4. 파일 구성
 
 | 파일 | 하는 일 | 사용하는 findmusic 기능 | 담당 |
 |---|---|---|---|
 | `app.py` | 명령줄 옵션, 전체 흐름 | `find_song` | 김영우 |
+| `web_app.py` | 브라우저에서 녹음·업로드, 순위와 처리 과정 그림 표시 | `find_song` | 반영석 |
 | `song_db.py` | DB 불러오기, 곡 목록 | `load_database`, 샘플 DB | 이호천 |
 | `recorder.py` | 마이크 녹음 → WAV 저장 | 없음 (sounddevice, soundfile) | 이호천 |
 | `melody_plot.py` | 처리 과정 그림 | `load_audio`, `preprocess`, `extract_melody` | 이호천 |
@@ -48,6 +57,7 @@ python app.py my_hum.wav --top 5 --db my_db  # 결과 5개, 직접 만든 DB 사
 | findmusic | 멜로디 추출과 검색 | MIT |
 | matplotlib | 처리 과정 그림 | Matplotlib License (PSF 기반) |
 | sounddevice | 마이크 녹음 | MIT |
+| streamlit | 웹 화면 | Apache-2.0 |
 
 ## 6. 팀
 
