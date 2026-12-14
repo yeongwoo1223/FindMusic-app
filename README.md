@@ -15,10 +15,26 @@
 Python 3.10 이상이 필요합니다.
 
 ```bash
-python -m venv .venv
-source .venv/Scripts/activate      # macOS/Linux: source .venv/bin/activate
+git clone https://github.com/yeongwoo1223/FindMusic-app.git
+cd FindMusic-app
+python -m venv .venv               # macOS/Linux에서 python이 없으면 python3
+```
+
+가상환경 켜기 (사용하는 터미널에 맞는 한 줄):
+
+```text
+.venv\Scripts\Activate.ps1         # Windows PowerShell
+.venv\Scripts\activate.bat         # Windows 명령 프롬프트
+source .venv/Scripts/activate      # Windows Git Bash
+source .venv/bin/activate          # macOS/Linux
+```
+
+```bash
 pip install -r requirements.txt    # findmusic은 TestPyPI, 나머지는 PyPI에서 설치
 ```
+
+- PowerShell에서 실행 정책 때문에 켜지지 않으면 `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass`를 먼저 실행합니다.
+- Linux에서 `--record`로 마이크 녹음을 하려면 PortAudio가 필요합니다: `sudo apt install libportaudio2`
 
 ## 3. 사용법
 
