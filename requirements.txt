@@ -4,3 +4,4 @@
 findmusic==0.1.0
 matplotlib>=3.7
 sounddevice>=0.4
+streamlit>=1.40
